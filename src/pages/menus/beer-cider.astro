@@ -19,6 +19,14 @@ const beerGroups = spiritsMenu.beer.reduce<
 ---
 
 <Base
+  jsonLd={{
+    "@context": "https://schema.org",
+    "@type": "Menu",
+    name: "Beer & Cider Menu — " + restaurant.name,
+    url: `${restaurant.url}/menus/beer-cider`,
+    inLanguage: "en-US",
+    mainEntityOfPage: `${restaurant.url}/menus/beer-cider`,
+  }}
   title={`Beer & Cider — ${restaurant.name}`}
   description="Local and regional beer and cider at Urban Hearth in Cambridge, MA."
 >

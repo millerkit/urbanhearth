@@ -18,6 +18,8 @@ interface Props {
   ogType?: "website" | "article";
   /** Ask search engines not to index this page. */
   noindex?: boolean;
+  /** Optional schema.org JSON-LD object(s) to emit for this page. */
+  jsonLd?: Record<string, unknown> | Record<string, unknown>[];
 }
 
 const {
@@ -26,6 +28,7 @@ const {
   ogImage = `${restaurant.url}/og-image.jpg`,
   ogType = "website",
   noindex = false,
+  jsonLd,
 } = Astro.props;
 
 // Normalize the canonical path to the no-slash form (matching how every
@@ -112,6 +115,11 @@ const canonicalURL = new URL(normalizedPath, Astro.site ?? restaurant.url).href;
       });
     </script>
 
+    {
+      jsonLd && (
+        <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+      )
+    }
     <slot name="head" />
   </head>
   <body>

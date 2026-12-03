@@ -18,6 +18,8 @@ export default defineConfig({
     sitemap({
       filter: (page) => {
         if (page.includes("/checkout/")) return false;
+        // /menus only redirects to /menus/a-la-carte; keep it out.
+        if (/^\/menus\/?$/.test(new URL(page).pathname)) return false;
         if (!customShopEnabled) {
           const { pathname } = new URL(page);
           if (/^\/products\/?$/.test(pathname)) return false;
