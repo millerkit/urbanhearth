@@ -21,12 +21,31 @@ if (isSanityConfigured) {
 }
 
 const photoSrc = chef.photo ?? erinFallbackPhoto.src;
+
+const personJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: chef.name,
+  jobTitle: chef.title,
+  url: new URL("/chef", restaurant.url).href,
+  worksFor: {
+    "@type": "Restaurant",
+    name: restaurant.name,
+    url: restaurant.url,
+  },
+  award: chef.accolades.map((a) => `${a.text} (${a.year})`),
+};
 ---
 
 <Base
-  title={`${chef.name} — ${restaurant.name}`}
+  title={`Chef ${chef.name} — ${restaurant.name}, Cambridge, MA`}
   description={page.seoDescription}
 >
+  <script
+    slot="head"
+    type="application/ld+json"
+    set:html={JSON.stringify(personJsonLd)}
+  />
   <div class="chef-page">
     <div class="chef-layout">
       <div class="chef-heading">
