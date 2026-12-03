@@ -87,6 +87,19 @@ const restaurantJsonLd = {
   servesCuisine: ["New American", "New England", "Seasonal"],
   priceRange: "$$$",
   acceptsReservations: true,
+  potentialAction: {
+    "@type": "ReserveAction",
+    target: {
+      "@type": "EntryPoint",
+      urlTemplate: `${restaurant.url}/reservations`,
+      inLanguage: "en-US",
+      actionPlatform: [
+        "http://schema.org/DesktopWebPlatform",
+        "http://schema.org/MobileWebPlatform",
+      ],
+    },
+    result: { "@type": "Reservation", name: "Reserve a table at Urban Hearth" },
+  },
   hasMenu: `${restaurant.url}/menus/a-la-carte`,
   areaServed: {
     "@type": "Place",

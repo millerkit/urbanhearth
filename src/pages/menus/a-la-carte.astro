@@ -46,6 +46,14 @@ if (isSanityConfigured) {
 ---
 
 <Base
+  jsonLd={{
+    "@context": "https://schema.org",
+    "@type": "Menu",
+    name: "À la Carte Menu — " + restaurant.name,
+    url: `${restaurant.url}/menus/a-la-carte`,
+    inLanguage: "en-US",
+    mainEntityOfPage: `${restaurant.url}/menus/a-la-carte`,
+  }}
   title={`À la Carte — ${restaurant.name}`}
   description={menusPage.seoDescription}
 >

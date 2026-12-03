@@ -10,6 +10,14 @@ const spiritsMenu = await getSpiritsMenu();
 ---
 
 <Base
+  jsonLd={{
+    "@context": "https://schema.org",
+    "@type": "Menu",
+    name: "Spirits & Cocktails Menu — " + restaurant.name,
+    url: `${restaurant.url}/menus/spirits-cocktails`,
+    inLanguage: "en-US",
+    mainEntityOfPage: `${restaurant.url}/menus/spirits-cocktails`,
+  }}
   title={`Spirits & Cocktails — ${restaurant.name}`}
   description="Cocktails, spirits, beer, and zero-proof drinks at Urban Hearth in Cambridge, MA."
 >
