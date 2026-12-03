@@ -84,8 +84,14 @@ const restaurantJsonLd = {
       closes: "22:00",
     },
   ],
-  servesCuisine: "New American",
+  servesCuisine: ["New American", "New England", "Seasonal"],
   priceRange: "$$$",
+  acceptsReservations: true,
+  hasMenu: `${restaurant.url}/menus/a-la-carte`,
+  areaServed: {
+    "@type": "Place",
+    name: "Inman Square, Cambridge, MA",
+  },
   description: restaurant.tagline,
   hasMap: "https://maps.google.com/?q=1281+Cambridge+St+Cambridge+MA",
   sameAs: [
@@ -96,7 +102,9 @@ const restaurantJsonLd = {
 };
 ---
 
-<Base title="Urban Hearth — Cambridge, MA">
+<Base
+  title="Urban Hearth | New England Restaurant in Inman Square, Cambridge, MA"
+>
   <Fragment slot="head">
     <script
       type="application/ld+json"
@@ -125,6 +133,11 @@ const restaurantJsonLd = {
       <span>{homepage.statement.eyebrow}</span>
     </p>
   </div>
+
+  <h1 class="sr-only">
+    Urban Hearth — seasonal New England restaurant in Inman Square, Cambridge,
+    Massachusetts
+  </h1>
 
   <Hero src={DiningRoomHeroPhoto} />
 
@@ -180,6 +193,19 @@ const restaurantJsonLd = {
 </Base>
 
 <style>
+  /* Accessible, crawlable page heading that doesn't alter the visual design */
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
+
   /* ── Dining teasers ── */
   .dining-teasers {
     padding: 2.5rem 5rem;
