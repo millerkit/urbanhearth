@@ -7,3 +7,9 @@
 /menu /menus 301
 /faqs /faq 301
 /privateevents /large-parties 301
+# Old Wix pages that still show up as 404s in Search Console (Dec 2026).
+/news-events /blog 301
+/dinner /dining-options 301
+/locations / 301
+/online-store/Virtual-Classes-&-Events-c68328424 /blog 301
+/online-store/JAN-12-2021-@-6-30-Kitchen-Essentials-Mini-Class-Spice-Blending-p267937451 /blog 301
