@@ -1,0 +1,224 @@
+---
+import { getSiteSettings } from "../lib/site-settings";
+import { isSanityConfigured } from "../lib/sanity";
+import { fetchAllProducts } from "../lib/sanity-fetch";
+import Base from "../layouts/Base.astro";
+import PageHeader from "../components/PageHeader.astro";
+import { shopMode } from "../lib/shop";
+import { TOAST_SHOP_URL } from "../lib/toast-storefront";
+
+// This page is the crawlable front door to the Toast-hosted store, so it only
+// exists in "toast" mode. In "custom" mode /products is the shop; in "off"
+// mode there is no shop at all.
+if (shopMode === "custom") return Astro.redirect("/products", 301);
+if (shopMode === "off") return Astro.redirect("/", 301);
+
+const restaurant = await getSiteSettings();
+
+// Names and photos only (no prices or stock), so nothing here can go stale
+// between Toast syncs. Cards link out to the storefront.
+const MAX_PER_CATEGORY = 4;
+type Category = {
+  label: string;
+  products: { name: string; image: string | null }[];
+};
+let categories: Category[] = [];
+
+if (isSanityConfigured) {
+  try {
+    const products = await fetchAllProducts();
+    const grouped = new Map<string, Category>();
+    for (const p of products) {
+      if (p.available === false || !p.name) continue;
+      const key = p.toastGroupGuid ?? "other";
+      if (!grouped.has(key)) {
+        grouped.set(key, {
+          label: p.toastGroupName ?? "More from our kitchen",
+          products: [],
+        });
+      }
+      const group = grouped.get(key)!;
+      if (group.products.length < MAX_PER_CATEGORY) {
+        group.products.push({ name: p.name, image: p.image ?? null });
+      }
+    }
+    // Same storefront order as /products; unlisted categories keep Toast
+    // order after these. The seasonal Holiday Collection is left off on
+    // purpose (its Toast description carries dated pickup notices), and
+    // category descriptions aren't shown for the same reason.
+    const ORDER = ["bottled cocktails", "pantry food products", "books"];
+    const rank = (c: Category) => {
+      const i = ORDER.indexOf(c.label.toLowerCase());
+      return i === -1 ? ORDER.length : i;
+    };
+    categories = [...grouped.values()]
+      .filter((c) => c.label.toLowerCase() !== "holiday collection")
+      .sort((a, b) => rank(a) - rank(b));
+  } catch {
+    // categories stays empty; the page still renders the intro and button
+  }
+}
+
+const sanityImg = (url: string, w: number) =>
+  `${url}?w=${w}&h=${Math.round(w * 1.25)}&fit=crop&auto=format`;
+---
+
+<Base
+  title="Shop Bottled Cocktails & Pantry Goods | Urban Hearth, Cambridge, MA"
+  description="Bottled cocktails, bar mixers, and pantry goods from Urban Hearth in Inman Square, Cambridge. Browse the shop and order online."
+>
+  <div class="shop-landing">
+    <PageHeader
+      eyebrow="From Our Kitchen & Bar"
+      title="Shop"
+      lead="Bottled cocktails and bar mixers from our bar program, and pantry goods from our kitchen, made at Urban Hearth in Inman Square."
+    />
+
+    <div class="shop-landing__cta">
+      <a
+        href={TOAST_SHOP_URL}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="shop-landing__btn"
+      >
+        Visit the Online Store
+      </a>
+      <p class="shop-landing__note">
+        Orders are placed through our secure Toast storefront. Alcohol purchases
+        require guests to be 21 or older.
+      </p>
+    </div>
+
+    {
+      categories.map((category) => (
+        <section class="shop-landing__category">
+          <h2>{category.label}</h2>
+          <ul class="shop-landing__grid">
+            {category.products.map((product) => (
+              <li>
+                <a
+                  href={TOAST_SHOP_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  {product.image && (
+                    <img
+                      src={sanityImg(product.image, 400)}
+                      alt={product.name}
+                      width="400"
+                      height="500"
+                      loading="lazy"
+                    />
+                  )}
+                  <span>{product.name}</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ))
+    }
+
+    <p class="shop-landing__more">
+      Looking for a gift? <a href="/gift-cards">Gift cards</a> are available for dining
+      at {restaurant.name}.
+    </p>
+  </div>
+</Base>
+
+<style>
+  .shop-landing {
+    margin-top: 111px;
+    padding-bottom: 6rem;
+  }
+
+  .shop-landing__cta {
+    max-width: 560px;
+    margin: 0 auto;
+    padding: 1rem 2rem 2rem;
+    text-align: center;
+  }
+
+  .shop-landing__btn {
+    display: inline-block;
+    font-family: var(--font-header-action), sans-serif;
+    font-size: 11px;
+    font-weight: 300;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: #fff;
+    text-decoration: none;
+    background: var(--midnight);
+    padding: 1.4rem 2.5rem;
+    transition: opacity 0.2s;
+  }
+
+  .shop-landing__btn:hover {
+    opacity: 0.75;
+  }
+
+  .shop-landing__note {
+    margin-top: 1.25rem;
+    font-family: var(--font-body), serif;
+    font-size: var(--text-sm, 0.9rem);
+    font-weight: 300;
+    color: var(--charcoal);
+  }
+
+  .shop-landing__category {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 2.5rem 2rem 0;
+  }
+
+  .shop-landing__category h2 {
+    font-family: var(--font-header-action), sans-serif;
+    font-size: 13px;
+    font-weight: 300;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--midnight);
+    margin-bottom: 1.25rem;
+  }
+
+  .shop-landing__grid {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+    gap: 1.5rem;
+  }
+
+  .shop-landing__grid a {
+    display: block;
+    text-decoration: none;
+    color: var(--midnight);
+  }
+
+  .shop-landing__grid img {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+    display: block;
+    margin-bottom: 0.6rem;
+  }
+
+  .shop-landing__grid span {
+    font-family: var(--font-body), serif;
+    font-size: var(--text-md);
+    font-weight: 300;
+  }
+
+  .shop-landing__more {
+    max-width: 560px;
+    margin: 3.5rem auto 0;
+    padding: 0 2rem;
+    text-align: center;
+    font-family: var(--font-body), serif;
+    font-size: var(--text-md);
+    font-weight: 300;
+    color: var(--ink);
+  }
+</style>

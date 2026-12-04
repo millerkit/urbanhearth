@@ -6,8 +6,9 @@ import { TOAST_SHOP_URL } from "./toast-storefront";
 //   off     (default) No Shop links anywhere. The custom shop pages still
 //           render as a noindexed preview, show no Add to Cart buttons, are
 //           left out of the sitemap, and the checkout API refuses orders.
-//   toast   Shop links go to the Toast-hosted storefront (new tab). The custom
-//           shop stays dark, exactly as in "off".
+//   toast   Shop links go to our /shop landing page, which links out to the
+//           Toast-hosted storefront (new tab). The custom shop stays dark,
+//           exactly as in "off".
 //   custom  Our own shop (/products, /api/checkout, Stripe webhook) is live,
 //           and Shop links go to /products.
 //
@@ -41,7 +42,7 @@ export const shopLink: { href: string; external: boolean } | null =
   shopMode === "custom"
     ? { href: "/products", external: false }
     : shopMode === "toast"
-      ? { href: TOAST_SHOP_URL, external: true }
+      ? { href: "/shop", external: false }
       : null;
 
 /**
