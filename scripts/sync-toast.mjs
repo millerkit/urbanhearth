@@ -12,6 +12,8 @@
  * Products are matched by toastItemGuid and upserted — safe to re-run.
  * Products synced from Toast earlier that are no longer in the menu are deleted.
  * Fields managed in Sanity (longDescription, category, image) are never overwritten.
+ * The one exception: a product with no photo in Sanity gets its Toast photo,
+ * if Toast has one. A photo set in Studio is never replaced.
  *
  * All items from the SYNC_MENU_NAME menu are synced, preserving the group
  * structure so the storefront can display groups with their descriptions.
@@ -116,6 +118,43 @@ function slugify(str) {
     .replace(/^-|-$/g, "");
 }
 
+// ── Photos ──────────────────────────────────────────────────────────────────
+// Copies a Toast item photo into Sanity. Returns an image field value, or
+// null if Toast has no photo or it couldn't be fetched (the sync carries on).
+
+const MAX_IMAGE_BYTES = 15 * 1024 * 1024;
+
+async function uploadToastImage(item) {
+  const url = typeof item.image === "string" ? item.image : null;
+  if (!url) return null;
+  try {
+    const res = await fetch(url);
+    if (!res.ok) throw new Error(`${res.status} ${res.statusText}`);
+    const type = res.headers.get("content-type") ?? "";
+    if (!type.startsWith("image/")) throw new Error(`not an image (${type})`);
+    const buffer = Buffer.from(await res.arrayBuffer());
+    if (buffer.length > MAX_IMAGE_BYTES)
+      throw new Error(`too large (${buffer.length} bytes)`);
+    const ext = type.split("/")[1]?.split(";")[0] || "jpg";
+    // Sanity dedupes assets by content, so re-uploading the same photo
+    // reuses the existing asset.
+    const asset = await sanity.assets.upload("image", buffer, {
+      filename: `${slugify(item.name)}.${ext}`,
+      contentType: type,
+      source: { name: "toast", id: item.guid, url },
+    });
+    return {
+      _type: "image",
+      asset: { _type: "reference", _ref: asset._id },
+    };
+  } catch (err) {
+    console.warn(
+      `    Could not copy Toast photo for ${item.name}: ${err.message}`,
+    );
+    return null;
+  }
+}
+
 // ── Main ─────────────────────────────────────────────────────────────────────
 
 async function main() {
@@ -150,6 +189,7 @@ async function main() {
   const groups = menu.menuGroups ?? [];
   let totalItems = 0;
   const syncedGuids = new Set();
+  let photosCopied = 0;
 
   // Decide which group "owns" each item that appears in several groups.
   const ownerGroupIndex = new Map(); // item guid → group index
@@ -211,7 +251,7 @@ async function main() {
         .filter(Boolean);
 
       const existing = await sanity.fetch(
-        `*[_type == "product" && toastItemGuid == $guid][0]{ _id }`,
+        `*[_type == "product" && toastItemGuid == $guid][0]{ _id, "hasImage": defined(image.asset) }`,
         { guid: item.guid },
       );
 
@@ -230,17 +270,26 @@ async function main() {
         modifierGroups,
       };
 
+      // Only fill in a missing photo; never replace one set in Studio.
+      const image = existing?.hasImage ? null : await uploadToastImage(item);
+      if (image) photosCopied++;
+      const photoNote = image ? " (copied Toast photo)" : "";
+
       if (existing) {
-        await sanity.patch(existing._id).set(toastFields).commit();
-        console.log(`    Updated: ${item.name}`);
+        await sanity
+          .patch(existing._id)
+          .set(image ? { ...toastFields, image } : toastFields)
+          .commit();
+        console.log(`    Updated: ${item.name}${photoNote}`);
       } else {
         await sanity.create({
           _type: "product",
           _id: docId,
           slug: { _type: "slug", current: slugify(item.name) },
           ...toastFields,
+          ...(image ? { image } : {}),
         });
-        console.log(`    Created: ${item.name}`);
+        console.log(`    Created: ${item.name}${photoNote}`);
       }
     }
   }
@@ -278,7 +327,7 @@ async function main() {
   }
 
   console.log(
-    `\nDone. ${totalItems} item(s) across ${groups.length} group(s).`,
+    `\nDone. ${totalItems} item(s) across ${groups.length} group(s); ${photosCopied} photo(s) copied from Toast.`,
   );
 }
 
