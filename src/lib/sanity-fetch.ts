@@ -134,6 +134,26 @@ export async function fetchAllProducts() {
   return (products ?? []) as any[];
 }
 
+// Hand-picked products for the /shop Favorites row: ticked "featured" in
+// Studio, not hidden in Toast, and with a photo. Capped at 3.
+export async function fetchFeaturedProducts() {
+  const products = await client!.fetch(`
+    *[_type == "product" && featured == true && available != false && defined(image.asset)]
+      | order(toastGroupIndex asc, toastSortOrder asc)[0...3]{
+      name,
+      "image": image.asset->url,
+      "hotspot": image.hotspot,
+      toastGroupName
+    }
+  `);
+  return (products ?? []) as {
+    name: string;
+    image: string;
+    hotspot?: { x: number; y: number } | null;
+    toastGroupName?: string | null;
+  }[];
+}
+
 export async function fetchProductBySlug(slug: string) {
   const product = await client!.fetch(
     `*[_type == "product" && slug.current == $slug][0]{

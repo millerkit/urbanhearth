@@ -60,8 +60,17 @@ export const product = defineType({
     defineField({
       name: "available",
       type: "boolean",
-      description: "Synced from Toast. Reflects current in-stock status.",
+      description:
+        "Synced from Toast. Turns off when the item is hidden in Toast; does NOT turn off when it's out of stock.",
       initialValue: true,
+    }),
+    defineField({
+      name: "featured",
+      title: "Feature on the Shop page",
+      type: "boolean",
+      description:
+        "Shows this item in the Favorites row on /shop (up to 3; it also needs a photo). Not touched by the Toast sync. Untick it if the item sells out.",
+      initialValue: false,
     }),
     defineField({
       name: "modifierGroups",
