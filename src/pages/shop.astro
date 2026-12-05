@@ -1,7 +1,7 @@
 ---
 import { getSiteSettings } from "../lib/site-settings";
 import { isSanityConfigured } from "../lib/sanity";
-import { fetchAllProducts } from "../lib/sanity-fetch";
+import { fetchFeaturedProducts } from "../lib/sanity-fetch";
 import Base from "../layouts/Base.astro";
 import PageHeader from "../components/PageHeader.astro";
 import { shopMode } from "../lib/shop";
@@ -15,52 +15,48 @@ if (shopMode === "off") return Astro.redirect("/", 301);
 
 const restaurant = await getSiteSettings();
 
-// Names and photos only (no prices or stock), so nothing here can go stale
-// between Toast syncs. Cards link out to the storefront.
-const MAX_PER_CATEGORY = 4;
-type Category = {
-  label: string;
-  products: { name: string; image: string | null }[];
-};
-let categories: Category[] = [];
-
+// A few hand-picked favorites (ticked "Feature on the Shop page" in Studio),
+// names and photos only: no prices or stock, so nothing here can go stale
+// between Toast syncs. The written sections below carry the page for search,
+// and describe kinds of products rather than specific items for the same
+// reason. Cards link out to the storefront.
+let favorites: Awaited<ReturnType<typeof fetchFeaturedProducts>> = [];
 if (isSanityConfigured) {
   try {
-    const products = await fetchAllProducts();
-    const grouped = new Map<string, Category>();
-    for (const p of products) {
-      if (p.available === false || !p.name) continue;
-      const key = p.toastGroupGuid ?? "other";
-      if (!grouped.has(key)) {
-        grouped.set(key, {
-          label: p.toastGroupName ?? "More from our kitchen",
-          products: [],
-        });
-      }
-      const group = grouped.get(key)!;
-      if (group.products.length < MAX_PER_CATEGORY) {
-        group.products.push({ name: p.name, image: p.image ?? null });
-      }
-    }
-    // Same storefront order as /products; unlisted categories keep Toast
-    // order after these. The seasonal Holiday Collection is left off on
-    // purpose (its Toast description carries dated pickup notices), and
-    // category descriptions aren't shown for the same reason.
-    const ORDER = ["bottled cocktails", "pantry food products", "books"];
-    const rank = (c: Category) => {
-      const i = ORDER.indexOf(c.label.toLowerCase());
-      return i === -1 ? ORDER.length : i;
-    };
-    categories = [...grouped.values()]
-      .filter((c) => c.label.toLowerCase() !== "holiday collection")
-      .sort((a, b) => rank(a) - rank(b));
+    favorites = await fetchFeaturedProducts();
   } catch {
-    // categories stays empty; the page still renders the intro and button
+    // favorites stays empty; the page still renders the copy and button
   }
 }
 
-const sanityImg = (url: string, w: number) =>
-  `${url}?w=${w}&h=${Math.round(w * 1.25)}&fit=crop&auto=format`;
+const sections = [
+  {
+    title: "Bottled Cocktails",
+    body: "Seasonal cocktails from our bar, bottled to share at home. Bring one to a holiday gathering or keep one in the fridge for a night in.",
+  },
+  {
+    title: "Shrubs, Syrups & Mixers",
+    body: "Shrubs, grenadine and syrups from our bar program, for cocktails, mocktails, or a splash in seltzer.",
+  },
+  {
+    title: "Pantry Goods",
+    body: "Preserves, condiments, spice blends and sweets from our kitchen, many made with local and foraged ingredients. Good on a cheese board, with our biscuits, or as a gift.",
+  },
+  {
+    title: "Books",
+    body: "A few of our favorite books on foraging and wild cocktails.",
+  },
+];
+
+const sanityImg = (
+  url: string,
+  w: number,
+  hotspot?: { x: number; y: number } | null,
+) =>
+  `${url}?w=${w}&h=${Math.round(w * 1.25)}&fit=crop&auto=format` +
+  (hotspot
+    ? `&crop=focalpoint&fp-x=${hotspot.x.toFixed(3)}&fp-y=${hotspot.y.toFixed(3)}`
+    : "");
 ---
 
 <Base
@@ -90,34 +86,46 @@ const sanityImg = (url: string, w: number) =>
     </div>
 
     {
-      categories.map((category) => (
-        <section class="shop-landing__category">
-          <h2>{category.label}</h2>
+      favorites.length > 0 && (
+        <section class="shop-landing__favorites" aria-labelledby="favorites">
+          <h2 id="favorites">Favorites</h2>
           <ul class="shop-landing__grid">
-            {category.products.map((product) => (
+            {favorites.map((product) => (
               <li>
                 <a
                   href={TOAST_SHOP_URL}
                   target="_blank"
                   rel="noopener noreferrer"
                 >
-                  {product.image && (
-                    <img
-                      src={sanityImg(product.image, 400)}
-                      alt={product.name}
-                      width="400"
-                      height="500"
-                      loading="lazy"
-                    />
-                  )}
+                  <img
+                    src={sanityImg(product.image, 480, product.hotspot)}
+                    alt={product.name}
+                    width="480"
+                    height="600"
+                    loading="lazy"
+                  />
                   <span>{product.name}</span>
                 </a>
               </li>
             ))}
           </ul>
         </section>
-      ))
+      )
     }
+
+    <section class="shop-landing__about" aria-labelledby="whats-in-the-shop">
+      <h2 id="whats-in-the-shop">What's in the Shop</h2>
+      <dl>
+        {
+          sections.map((section) => (
+            <div>
+              <dt>{section.title}</dt>
+              <dd>{section.body}</dd>
+            </div>
+          ))
+        }
+      </dl>
+    </section>
 
     <p class="shop-landing__more">
       Looking for a gift? <a href="/gift-cards">Gift cards</a> are available for dining
@@ -165,13 +173,15 @@ const sanityImg = (url: string, w: number) =>
     color: var(--charcoal);
   }
 
-  .shop-landing__category {
+  .shop-landing__favorites,
+  .shop-landing__about {
     max-width: 960px;
     margin: 0 auto;
     padding: 2.5rem 2rem 0;
   }
 
-  .shop-landing__category h2 {
+  .shop-landing__favorites h2,
+  .shop-landing__about h2 {
     font-family: var(--font-header-action), sans-serif;
     font-size: 13px;
     font-weight: 300;
@@ -179,15 +189,46 @@ const sanityImg = (url: string, w: number) =>
     text-transform: uppercase;
     color: var(--midnight);
     margin-bottom: 1.25rem;
+    text-align: center;
+  }
+
+  .shop-landing__about dl {
+    max-width: 640px;
+    margin: 0 auto;
+    display: grid;
+    gap: 1.5rem;
+  }
+
+  .shop-landing__about dt {
+    font-family: var(--font-body), serif;
+    font-size: var(--text-lg, 1.35rem);
+    font-weight: 400;
+    color: var(--midnight);
+    margin-bottom: 0.25rem;
+  }
+
+  .shop-landing__about dd {
+    margin: 0;
+    font-family: var(--font-body), serif;
+    font-size: var(--text-md);
+    font-weight: 300;
+    color: var(--midnight);
+    line-height: 1.6;
   }
 
   .shop-landing__grid {
     list-style: none;
     margin: 0;
     padding: 0;
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
     gap: 1.5rem;
+  }
+
+  .shop-landing__grid li {
+    flex: 0 1 280px;
+    text-align: center;
   }
 
   .shop-landing__grid a {
