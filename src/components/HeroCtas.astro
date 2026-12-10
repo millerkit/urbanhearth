@@ -1,8 +1,7 @@
 ---
-// Small pills over the top-right of the homepage hero, phones only. They sit
-// inside the hero (not fixed), so they scroll away with the image. On desktop
-// the nav already has Shop and Gift Cards links; on mobile those are in the
-// hamburger menu, footer and inline page links.
+// Small pills over the top-right of the homepage hero. They sit inside the
+// hero (not fixed), so they scroll away with the image. Phones get Shop and
+// Gift Card; desktop gets only Gift Card (the nav already links to Shop).
 import { shopLink } from "../lib/shop";
 ---
 
@@ -13,7 +12,7 @@ import { shopLink } from "../lib/shop";
         href={shopLink.href}
         target={shopLink.external ? "_blank" : undefined}
         rel={shopLink.external ? "noopener noreferrer" : undefined}
-        class="cta-pill"
+        class="cta-pill cta-pill--mobile-only"
         data-track="Online shop: tab click"
         aria-label="Online shop"
       >
@@ -74,7 +73,21 @@ import { shopLink } from "../lib/shop";
 
 <style>
   .mobile-ctas {
-    display: none; /* desktop: the nav has these links */
+    /* Top-right of the hero image. Absolute inside .hero, so it scrolls
+       away with the image rather than following the reader. */
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 0.4rem;
+    position: absolute;
+    z-index: 2;
+    top: 1.5rem;
+    right: 1.5rem;
+  }
+
+  /* Desktop: the nav already has an Online Shop link */
+  .cta-pill.cta-pill--mobile-only {
+    display: none;
   }
 
   .cta-pill {
@@ -121,16 +134,12 @@ import { shopLink } from "../lib/shop";
 
   @media (max-width: 700px) {
     .mobile-ctas {
-      /* Top-right of the hero image. Absolute inside .hero, so it scrolls
-         away with the image rather than following the reader. */
-      display: flex;
-      flex-direction: column;
-      align-items: flex-end;
-      gap: 0.4rem;
-      position: absolute;
-      z-index: 2;
       top: 0.75rem;
       right: 0.75rem;
+    }
+
+    .cta-pill.cta-pill--mobile-only {
+      display: inline-flex;
     }
   }
 </style>

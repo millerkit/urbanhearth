@@ -17,6 +17,7 @@ import IntroStatement from "../components/IntroStatement.astro";
 import Hero from "../components/Hero.astro";
 import Base from "../layouts/Base.astro";
 import ReservationButton from "../components/ReservationButton.astro";
+import PromoModal from "../components/PromoModal.astro";
 
 const restaurant = await getSiteSettings();
 const homepage = await getHomepageContent();
@@ -203,6 +204,19 @@ const restaurantJsonLd = {
       <img src={jamesBeardSeal.src} alt="James Beard Award" class="award-img" />
     </div>
   </section>
+
+  <PromoModal
+    storageKey="nye-2026"
+    items={[
+      {
+        eyebrow: "New Year's Eve",
+        title: "Ring in the new year with us",
+        text: "Join us at Urban Hearth on December 31st. See the details on our blog.",
+        href: "/post/new-years-eve-2026",
+        linkLabel: "Read More",
+      },
+    ]}
+  />
 </Base>
 
 <style>

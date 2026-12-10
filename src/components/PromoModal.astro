@@ -1,0 +1,253 @@
+---
+interface Item {
+  eyebrow: string;
+  title: string;
+  text: string;
+  href: string;
+  linkLabel?: string;
+  /** Hide on phones (<=700px), e.g. when a mobile CTA already covers it. */
+  hideOnMobile?: boolean;
+}
+interface Props {
+  items: Item[];
+  /** Changing this re-shows the modal to visitors who dismissed an earlier one. */
+  storageKey: string;
+}
+const { items, storageKey } = Astro.props;
+---
+
+<div class="promo-overlay" id="promo-overlay" hidden></div>
+<div
+  class="promo-modal"
+  class:list={{ "promo-modal--multi": items.length > 1 }}
+  id="promo-modal"
+  role="dialog"
+  aria-modal="true"
+  aria-label="Announcements"
+  data-storage-key={storageKey}
+  hidden
+>
+  <button type="button" class="promo-close" aria-label="Close">
+    <svg
+      width="16"
+      height="16"
+      viewBox="0 0 16 16"
+      fill="none"
+      aria-hidden="true"
+    >
+      <path
+        d="M2 2l12 12M14 2L2 14"
+        stroke="currentColor"
+        stroke-width="1.2"
+        stroke-linecap="round"></path>
+    </svg>
+  </button>
+  <div class="promo-items">
+    {
+      items.map((item) => (
+        <section
+          class="promo-item"
+          class:list={{ "promo-item--desktop-only": item.hideOnMobile }}
+        >
+          <p class="section-eyebrow promo-eyebrow">{item.eyebrow}</p>
+          <h2 class="promo-title">{item.title}</h2>
+          <p class="promo-text">{item.text}</p>
+          <a href={item.href} class="promo-link">
+            {item.linkLabel ?? "Read More"}
+          </a>
+        </section>
+      ))
+    }
+  </div>
+</div>
+
+<script>
+  const modal = document.getElementById("promo-modal");
+  const overlay = document.getElementById("promo-overlay");
+  const key = "uh_promo_" + (modal?.dataset.storageKey ?? "");
+  let dismissed = false;
+  try {
+    dismissed = sessionStorage.getItem(key) === "1";
+  } catch {}
+
+  if (modal && overlay && !dismissed) {
+    let lastFocused: Element | null = null;
+
+    const close = () => {
+      modal.classList.remove("promo-modal--open");
+      overlay.classList.remove("promo-overlay--visible");
+      document.body.style.overflow = "";
+      try {
+        sessionStorage.setItem(key, "1");
+      } catch {}
+      setTimeout(() => {
+        modal.hidden = true;
+        overlay.hidden = true;
+      }, 300);
+      (lastFocused as HTMLElement | null)?.focus?.();
+    };
+
+    const open = () => {
+      lastFocused = document.activeElement;
+      modal.hidden = false;
+      overlay.hidden = false;
+      // next frame so the transition runs
+      requestAnimationFrame(() => {
+        modal.classList.add("promo-modal--open");
+        overlay.classList.add("promo-overlay--visible");
+      });
+      document.body.style.overflow = "hidden";
+      modal.querySelector<HTMLElement>(".promo-link")?.focus();
+    };
+
+    modal.querySelector(".promo-close")?.addEventListener("click", close);
+    overlay.addEventListener("click", close);
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && !modal.hidden) close();
+    });
+
+    // Wait for the home page splash (fades out ~2.2s) before showing
+    const splashVisible = !!document.getElementById("splash");
+    setTimeout(open, splashVisible ? 2400 : 800);
+  }
+</script>
+
+<style>
+  .promo-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(22, 34, 53, 0.45);
+    z-index: 299;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+  }
+  .promo-overlay--visible {
+    opacity: 1;
+  }
+
+  .promo-modal {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) translateY(8px);
+    width: calc(100% - 2.5rem);
+    max-width: 440px;
+    background: var(--warm-white);
+    border: 1px solid var(--border);
+    padding: 2.75rem 2.25rem 2.5rem;
+    text-align: center;
+    z-index: 300;
+    opacity: 0;
+    transition:
+      opacity 0.25s ease,
+      transform 0.25s ease;
+  }
+  .promo-modal--open {
+    opacity: 1;
+    transform: translate(-50%, -50%) translateY(0);
+  }
+
+  .promo-modal--multi {
+    max-width: 820px;
+  }
+
+  .promo-items {
+    display: flex;
+  }
+
+  .promo-item {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .promo-item + .promo-item {
+    border-left: 1px solid var(--border);
+    margin-left: 2rem;
+    padding-left: 2rem;
+  }
+
+  .promo-text {
+    flex: 1;
+  }
+
+  @media (max-width: 700px) {
+    .promo-item--desktop-only {
+      display: none;
+    }
+    .promo-modal--multi {
+      max-width: 440px;
+    }
+    .promo-modal {
+      max-height: 88vh;
+      overflow-y: auto;
+    }
+    .promo-items {
+      flex-direction: column;
+    }
+    .promo-item + .promo-item {
+      border-left: none;
+      border-top: 1px solid var(--border);
+      margin: 1.75rem 0 0;
+      padding: 1.75rem 0 0;
+    }
+  }
+
+  .promo-close {
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 6px;
+    color: var(--ink);
+    line-height: 0;
+    transition: opacity 0.2s;
+  }
+  .promo-close:hover {
+    opacity: 0.5;
+  }
+
+  .promo-eyebrow {
+    margin-bottom: 0.75rem;
+  }
+
+  .promo-title {
+    font-family: var(--font-headline);
+    font-size: clamp(1.6rem, 4vw, 2rem);
+    font-weight: 300;
+    letter-spacing: 0.04em;
+    line-height: 1.15;
+    color: var(--midnight);
+    margin-bottom: 1rem;
+  }
+
+  .promo-text {
+    font-family: var(--font-body), serif;
+    font-size: 1.0625rem;
+    font-weight: 300;
+    line-height: 1.6;
+    color: var(--ink);
+    margin-bottom: 1.75rem;
+  }
+
+  .promo-link {
+    display: inline-block;
+    font-family: var(--font-header-action), sans-serif;
+    font-size: var(--text-label);
+    font-weight: 400;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    text-decoration: none;
+    color: var(--parchment);
+    background: var(--midnight);
+    padding: 0.9rem 2.5rem;
+    transition: opacity 0.2s;
+  }
+  .promo-link:hover {
+    opacity: 0.8;
+  }
+</style>
