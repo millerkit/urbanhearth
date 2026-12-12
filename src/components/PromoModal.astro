@@ -12,8 +12,10 @@ interface Props {
   items: Item[];
   /** Changing this re-shows the modal to visitors who dismissed an earlier one. */
   storageKey: string;
+  /** ISO date-time after which the modal no longer shows (checked in the browser, so no rebuild needed). */
+  expires?: string;
 }
-const { items, storageKey } = Astro.props;
+const { items, storageKey, expires } = Astro.props;
 ---
 
 <div class="promo-overlay" id="promo-overlay" hidden></div>
@@ -25,6 +27,7 @@ const { items, storageKey } = Astro.props;
   aria-modal="true"
   aria-label="Announcements"
   data-storage-key={storageKey}
+  data-expires={expires}
   hidden
 >
   <button type="button" class="promo-close" aria-label="Close">
@@ -70,7 +73,12 @@ const { items, storageKey } = Astro.props;
     dismissed = sessionStorage.getItem(key) === "1";
   } catch {}
 
-  if (modal && overlay && !dismissed) {
+  const expiresAt = modal?.dataset.expires
+    ? Date.parse(modal.dataset.expires)
+    : NaN;
+  const expired = !Number.isNaN(expiresAt) && Date.now() >= expiresAt;
+
+  if (modal && overlay && !dismissed && !expired) {
     let lastFocused: Element | null = null;
 
     const close = () => {
