@@ -1,6 +1,6 @@
 {
-  "season": "Fall 2026",
-  "footer_note": "Ask your server to see our dessert menu. Please inform your server if you have any dietary restrictions. We add a 20% gratuity for all parties of 6 or more.",
+  "season": "Winter 2026",
+  "footer_note": "Ask your server to see our dessert menu. Please inform your server if you have any dietary restrictions. We add a 20% gratuity for all parties of 6 or more. Consuming raw or undercooked meats, poultry, seafood, shellfish, or eggs may increase your risk of foodborne illness, especially if you have certain medical conditions.",
   "sections": [
     {
       "title": "To start",
@@ -29,7 +29,7 @@
         {
           "name": "House Crafted Charcuterie",
           "price": "26",
-          "description": "Housemade paté, terrine and salumi with pickles and confiture"
+          "description": "Housemade pâté, terrine and salumi with pickles and confiture"
         },
         {
           "name": "New England Cheese Plate",
@@ -42,20 +42,15 @@
       "title": "To share",
       "items": [
         {
-          "name": "Two Bite Lobster Cornette",
-          "price": "9",
-          "description": "Creme fraiche gelato · fennel & cucumber",
-          "note": "Add-on: 2g California white sturgeon caviar — 12 per cone"
+          "name": "Two Bite Smoked Salmon Rilette on Sourdough Waffle",
+          "price": "12",
+          "description": "Juniper & caraway crème fraîche · honeycomb",
+          "note": "Add-on: 2g white sturgeon caviar — 12 per waffle"
         },
         {
-          "name": "Marinated Melon & Herb Salad",
-          "price": "16",
-          "description": "Cucumber tzatziki · celtuce · pistachio · urfa"
-        },
-        {
-          "name": "Yellowfin Tuna Crudo with Wild Chamomile",
+          "name": "Fluke Tiradito with Pecorino Leche de Tigre",
           "price": "26",
-          "description": "Cucumber aguachile · zucchini salsa verde"
+          "description": "Sweet potato · pickled goat horn peppers · tajín popcorn"
         },
         {
           "name": "Wild Mushroom Parfait with Sourdough Focaccia",
@@ -63,14 +58,19 @@
           "description": "Crispy leeks · pickled shiitake"
         },
         {
-          "name": "Heirloom Tomato with Stracciatella",
+          "name": "Roasted Beet Salad with Maple Bourbon Dressing",
           "price": "24",
-          "description": "Roasted pepper coulis · oregano chimichurri · coriander pepita praline"
+          "description": "Baharat pecans · blue cheese crunch · chocolate oil"
         },
         {
-          "name": "Summer Squash Savory Crème Brûlée",
-          "price": "28",
-          "description": "Peach · pecorino crisp"
+          "name": "Cauliflower & Radicchio Salad",
+          "price": "22",
+          "description": "Marmalade vinaigrette · tahini yogurt · hazelnut · salsa macha"
+        },
+        {
+          "name": "Celery Root & Truffle Crème Brûlée",
+          "price": "29",
+          "description": "Potato crisps · pecorino · balsamic gelée"
         },
         {
           "name": "Handmade Rigatoni & N'duja Sugo",
@@ -80,17 +80,17 @@
         {
           "name": "Gnocchi with Chanterelles in Sage Butter",
           "price": "32",
-          "description": "Roasted miso & winter squash · silverberry mostarda · ricotta salata"
+          "description": "Roasted miso & winter squash · wild blueberry mostarda · ricotta salata"
         },
         {
           "name": "Pan-Roasted Halibut with Verjus & Apple",
           "price": "48",
-          "description": "Toasted buckwheat · cavolo nero · smoked marcona butter"
+          "description": "Toasted buckwheat · cavolo nero · smoked Marcona butter"
         },
         {
-          "name": "Lilac Hedge Farm Denver Steak",
-          "price": "56",
-          "description": "Lapsang rub · mocha demi-glace · BBQ carrots & black garlic caramel"
+          "name": "Juniper & Citrus Lamb Loin & Belly",
+          "price": "58",
+          "description": "Coffee-roasted parsnip · Brussels remoulade · cranberry"
         }
       ]
     }
