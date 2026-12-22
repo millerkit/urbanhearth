@@ -218,6 +218,23 @@ const restaurantJsonLd = {
       },
     ]}
   />
+
+  <PromoModal
+    storageKey="closures-jan-2027"
+    starts="2027-01-01T00:00:00-05:00"
+    expires="2027-01-14T00:00:00-05:00"
+    items={[
+      {
+        eyebrow: "January 2027",
+        title: "Our closed dates",
+        dates: [
+          { when: "January 1–4", note: "Closed" },
+          { when: "January 5–7", note: "Closed for Special Events" },
+          { when: "January 12–13", note: "Closed for Special Events" },
+        ],
+      },
+    ]}
+  />
 </Base>
 
 <style>

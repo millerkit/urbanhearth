@@ -2,8 +2,10 @@
 interface Item {
   eyebrow: string;
   title: string;
-  text: string;
-  href: string;
+  text?: string;
+  /** Short lines listed under the title, e.g. closure dates. */
+  dates?: { when: string; note: string }[];
+  href?: string;
   linkLabel?: string;
   /** Hide on phones (<=700px), e.g. when a mobile CTA already covers it. */
   hideOnMobile?: boolean;
@@ -12,21 +14,23 @@ interface Props {
   items: Item[];
   /** Changing this re-shows the modal to visitors who dismissed an earlier one. */
   storageKey: string;
+  /** ISO date-time before which the modal doesn't show. */
+  starts?: string;
   /** ISO date-time after which the modal no longer shows (checked in the browser, so no rebuild needed). */
   expires?: string;
 }
-const { items, storageKey, expires } = Astro.props;
+const { items, storageKey, starts, expires } = Astro.props;
 ---
 
-<div class="promo-overlay" id="promo-overlay" hidden></div>
+<div class="promo-overlay" hidden></div>
 <div
   class="promo-modal"
   class:list={{ "promo-modal--multi": items.length > 1 }}
-  id="promo-modal"
   role="dialog"
   aria-modal="true"
   aria-label="Announcements"
   data-storage-key={storageKey}
+  data-starts={starts}
   data-expires={expires}
   hidden
 >
@@ -54,10 +58,22 @@ const { items, storageKey, expires } = Astro.props;
         >
           <p class="section-eyebrow promo-eyebrow">{item.eyebrow}</p>
           <h2 class="promo-title">{item.title}</h2>
-          <p class="promo-text">{item.text}</p>
-          <a href={item.href} class="promo-link">
-            {item.linkLabel ?? "Read More"}
-          </a>
+          {item.text && <p class="promo-text">{item.text}</p>}
+          {item.dates && (
+            <ul class="promo-dates">
+              {item.dates.map((d) => (
+                <li>
+                  <strong>{d.when}</strong>
+                  <span>{d.note}</span>
+                </li>
+              ))}
+            </ul>
+          )}
+          {item.href && (
+            <a href={item.href} class="promo-link">
+              {item.linkLabel ?? "Read More"}
+            </a>
+          )}
         </section>
       ))
     }
@@ -65,20 +81,21 @@ const { items, storageKey, expires } = Astro.props;
 </div>
 
 <script>
-  const modal = document.getElementById("promo-modal");
-  const overlay = document.getElementById("promo-overlay");
-  const key = "uh_promo_" + (modal?.dataset.storageKey ?? "");
-  let dismissed = false;
-  try {
-    dismissed = sessionStorage.getItem(key) === "1";
-  } catch {}
+  // Several modals can be on a page, each with its own date window. Only give
+  // them non-overlapping windows, or they will stack.
+  document.querySelectorAll<HTMLElement>(".promo-modal").forEach((modal) => {
+    const overlay = modal.previousElementSibling as HTMLElement | null;
+    const key = "uh_promo_" + (modal.dataset.storageKey ?? "");
+    let dismissed = false;
+    try {
+      dismissed = sessionStorage.getItem(key) === "1";
+    } catch {}
 
-  const expiresAt = modal?.dataset.expires
-    ? Date.parse(modal.dataset.expires)
-    : NaN;
-  const expired = !Number.isNaN(expiresAt) && Date.now() >= expiresAt;
+    const { starts, expires } = modal.dataset;
+    const notYet = !!starts && Date.now() < Date.parse(starts);
+    const expired = !!expires && Date.now() >= Date.parse(expires);
+    if (!overlay || dismissed || notYet || expired) return;
 
-  if (modal && overlay && !dismissed && !expired) {
     let lastFocused: Element | null = null;
 
     const close = () => {
@@ -105,7 +122,10 @@ const { items, storageKey, expires } = Astro.props;
         overlay.classList.add("promo-overlay--visible");
       });
       document.body.style.overflow = "hidden";
-      modal.querySelector<HTMLElement>(".promo-link")?.focus();
+      (
+        modal.querySelector<HTMLElement>(".promo-link") ??
+        modal.querySelector<HTMLElement>(".promo-close")
+      )?.focus();
     };
 
     modal.querySelector(".promo-close")?.addEventListener("click", close);
@@ -117,7 +137,7 @@ const { items, storageKey, expires } = Astro.props;
     // Wait for the home page splash (fades out ~2.2s) before showing
     const splashVisible = !!document.getElementById("splash");
     setTimeout(open, splashVisible ? 2400 : 800);
-  }
+  });
 </script>
 
 <style>
@@ -240,6 +260,25 @@ const { items, storageKey, expires } = Astro.props;
     line-height: 1.6;
     color: var(--ink);
     margin-bottom: 1.75rem;
+  }
+
+  .promo-dates {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    font-family: var(--font-body), serif;
+    font-size: 1.0625rem;
+    font-weight: 300;
+    line-height: 1.5;
+    color: var(--ink);
+  }
+  .promo-dates li + li {
+    margin-top: 1rem;
+  }
+  .promo-dates strong {
+    display: block;
+    font-weight: 600;
+    color: var(--midnight);
   }
 
   .promo-link {
