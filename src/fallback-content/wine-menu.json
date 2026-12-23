@@ -6,16 +6,16 @@
       "title": "Sparkling",
       "items": [
         {
-          "name": "NV Dibon Brut Cava",
-          "region": "Cataluña, Spain",
-          "description": "Macabeo — white flowers, lively bubbles, fresh apples, citrus",
-          "price": "14 | 45"
-        },
-        {
           "name": "NV Sophie Schall Crémant d'Alsace",
           "region": "Alsace, France",
           "description": "Pinot Blanc — green apple, lemon zest, toast",
           "price": "17 | 75"
+        },
+        {
+          "name": "2019 Sébastien Girost Brut Millésime",
+          "region": "Congy, Champagne, France",
+          "description": "Chardonnay — citrus, apple, white flowers, pastry",
+          "price": "27 | 130"
         }
       ]
     },
@@ -23,22 +23,22 @@
       "title": "White",
       "items": [
         {
-          "name": "2023 Arnaud Lambert Les Parcelles",
-          "region": "Loire, France",
+          "name": "2024 Guiberteau Chai de la Dive Les Moulins",
+          "region": "Saumur, Loire, France",
           "description": "Chenin Blanc — stone fruit, citrus, stony minerality",
-          "price": "16 | 70"
+          "price": "18 | 80"
         },
         {
-          "name": "2024 Barone Villagrande Etna Bianco",
+          "name": "2024 Barone di Villagrande Etna Bianco",
           "region": "Sicily, Italy",
-          "description": "Carricante — citrus, salinity, volcanic minerality",
-          "price": "20 | 85"
+          "description": "Carricante — volcanic minerality, grapefruit, white flowers",
+          "price": "18 | 80"
         },
         {
-          "name": "2024 Judith Beck Weissburgunder",
-          "region": "Burgenland, Austria",
-          "description": "Weissburgunder — peach, apricot, sea salt",
-          "price": "16 | 65"
+          "name": "2023 Johan Vineyards Melon de Bourgogne",
+          "region": "Willamette Valley, Oregon",
+          "description": "Melon de Bourgogne — green apple, citrus, pear",
+          "price": "20 | 85"
         }
       ]
     },
@@ -46,10 +46,10 @@
       "title": "Skin Contact",
       "items": [
         {
-          "name": "2024 Castel Pujols Folklore Naranja",
-          "region": "Rivera, Uruguay",
-          "description": "Trebbiano, Petite Manseng — apricot, white peach, dried sage",
-          "price": "16 | 70"
+          "name": "2025 Elian Da Ros Outre Rouge",
+          "region": "Côtes du Marmandais, France",
+          "description": "Abouriou, Malbec, Syrah, Cabernet Franc — raspberry, cherry, herbs",
+          "price": "16 | 75"
         },
         {
           "name": "2024 Garalis Terra Ambera",
@@ -63,22 +63,22 @@
       "title": "Red",
       "items": [
         {
-          "name": "2024 Johan Lardy Le Vivier",
-          "region": "Fleurie, Beaujolais, France",
-          "description": "Gamay — bright strawberry, cherry, violets",
-          "price": "16 | 70"
+          "name": "2024 Belle Pente Vineyard Pinot Noir",
+          "region": "Willamette Valley, Oregon",
+          "description": "Pinot Noir — red cherry, plum, black tea",
+          "price": "20 | 80"
         },
         {
-          "name": "2022 San Guglielmo Rosso di Montalcino",
-          "region": "Tuscany, Italy",
-          "description": "Sangiovese — cherry, violet, baking spices, tobacco",
-          "price": "20 | 95"
+          "name": "2024 San Biagio Vecchio Porcaloca!",
+          "region": "Emilia-Romagna, Italy",
+          "description": "Sangiovese — red licorice, cinnamon, subtle fruit",
+          "price": "18 | 75"
         },
         {
-          "name": "2024 Mas de Libian Khayyâm",
-          "region": "Southern Rhône, France",
-          "description": "Grenache, Syrah, Mourvèdre — blackberries, dark chocolate, forest floor",
-          "price": "18 | 80"
+          "name": "2023 Antoine Sanzay La Paterne",
+          "region": "Saumur Champigny, Loire, France",
+          "description": "Cabernet Franc — raspberry, rose, spices",
+          "price": "22 | 95"
         }
       ]
     },

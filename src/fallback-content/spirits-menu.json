@@ -6,71 +6,266 @@
   ],
   "spiritsSections": [
     {
-      "title": "Vodka & Gin",
+      "title": "Vodka",
       "items": [
-        { "name": "Tito's", "price": "14" },
-        { "name": "Grey Goose", "price": "18" },
-        { "name": "Broker's", "price": "14" },
-        { "name": "Barr Hill", "price": "14" },
-        { "name": "Hendrick's", "price": "16" },
-        { "name": "Tanqueray", "price": "18" },
-        { "name": "Monkey 47", "price": "24" },
-        { "name": "Plymouth", "price": "16" },
-        { "name": "Roku", "price": "18" }
+        {
+          "name": "Tito's",
+          "price": "14"
+        },
+        {
+          "name": "Grey Goose",
+          "price": "18"
+        }
+      ]
+    },
+    {
+      "title": "Gin",
+      "items": [
+        {
+          "name": "Broker's",
+          "price": "14"
+        },
+        {
+          "name": "Barr Hill",
+          "price": "14"
+        },
+        {
+          "name": "Bombay Sapphire",
+          "price": "16"
+        },
+        {
+          "name": "Hendrick's",
+          "price": "16"
+        },
+        {
+          "name": "Tanqueray",
+          "price": "18"
+        },
+        {
+          "name": "Monkey 47",
+          "price": "24"
+        },
+        {
+          "name": "Plymouth",
+          "price": "16"
+        },
+        {
+          "name": "Roku",
+          "price": "18"
+        }
       ]
     },
     {
       "title": "Rum",
       "items": [
-        { "name": "Privateer Reserva", "price": "16" },
-        { "name": "Privateer Silver", "price": "16" },
-        { "name": "Goslings", "price": "14" },
-        { "name": "Novo Fogo Cachaça", "price": "15" }
+        {
+          "name": "Privateer Silver",
+          "price": "16"
+        },
+        {
+          "name": "Privateer Reserva",
+          "price": "16"
+        },
+        {
+          "name": "Barbancourt White",
+          "price": "16"
+        },
+        {
+          "name": "Barbancourt 4yr",
+          "price": "16"
+        },
+        {
+          "name": "Charanda Uruapan",
+          "price": "18"
+        },
+        {
+          "name": "Goslings",
+          "price": "14"
+        },
+        {
+          "name": "Novo Fogo Cachaça",
+          "price": "15"
+        }
       ]
     },
     {
       "title": "Agave",
       "items": [
-        { "name": "Tres Agave Bianco", "price": "14" },
-        { "name": "Fortaleza Blanco", "price": "18" },
-        { "name": "Ocho Reposado", "price": "18" },
-        { "name": "Granja Nómada Joven Mezcal", "price": "13" }
+        {
+          "name": "Arette Blanco",
+          "price": "16"
+        },
+        {
+          "name": "El Tesoro Blanco",
+          "price": "25"
+        },
+        {
+          "name": "Fortaleza Blanco",
+          "price": "28"
+        },
+        {
+          "name": "Arette Reposado",
+          "price": "18"
+        },
+        {
+          "name": "Ocho Reposado",
+          "price": "18"
+        },
+        {
+          "name": "Derrumbes Mezcal",
+          "price": "32"
+        }
       ]
     },
     {
-      "title": "Whiskey & Scotch",
+      "title": "Bourbon & Rye",
       "items": [
-        { "name": "Old Overholt", "price": "14" },
-        { "name": "Basil Hayden Bourbon", "price": "18" },
-        { "name": "Elijah Craig", "price": "18" },
-        { "name": "Whistle Pig Rye 12", "price": "26" },
-        { "name": "Suntory Toki", "price": "18" },
-        { "name": "Rittenhouse Rye", "price": "14" },
-        { "name": "Dewar's", "price": "12" },
-        { "name": "Port Charlotte 10", "price": "26" },
-        { "name": "Caol Ila 12", "price": "22" },
-        { "name": "Talisker Storm 10", "price": "22" },
-        { "name": "Balvenie Doublewood 12", "price": "24" }
+        {
+          "name": "Old Overholt",
+          "price": "14"
+        },
+        {
+          "name": "Basil Hayden",
+          "price": "18"
+        },
+        {
+          "name": "Elijah Craig",
+          "price": "18"
+        },
+        {
+          "name": "Whistle Pig Rye 12",
+          "price": "26"
+        },
+        {
+          "name": "Rittenhouse Rye",
+          "price": "14"
+        },
+        {
+          "name": "Putnam Rye",
+          "price": "22"
+        },
+        {
+          "name": "Knob Creek Rye",
+          "price": "22"
+        },
+        {
+          "name": "Woodford Rye",
+          "price": "24"
+        }
+      ]
+    },
+    {
+      "title": "Scotch & Whisky",
+      "items": [
+        {
+          "name": "Dewar's",
+          "price": "12"
+        },
+        {
+          "name": "Port Charlotte 10",
+          "price": "26"
+        },
+        {
+          "name": "Caol Ila 12",
+          "price": "22"
+        },
+        {
+          "name": "Talisker Storm 10",
+          "price": "22"
+        },
+        {
+          "name": "Laphroaig 10",
+          "price": "24"
+        },
+        {
+          "name": "Balvenie Doublewood 12",
+          "price": "24"
+        },
+        {
+          "name": "Lagavulin 8",
+          "price": "20"
+        },
+        {
+          "name": "Glenfiddich Sherry Cask 12",
+          "price": "28"
+        },
+        {
+          "name": "GlenAllachie 12",
+          "price": "28"
+        },
+        {
+          "name": "Macallan 12",
+          "price": "30"
+        },
+        {
+          "name": "Toki Suntory",
+          "price": "18"
+        }
       ]
     },
     {
       "title": "Amaro etc.",
       "items": [
-        { "name": "Amaro Averna", "price": "12" },
-        { "name": "Amaro Montenegro", "price": "14" },
-        { "name": "Amaro Braulio", "price": "14" },
-        { "name": "Aperol", "price": "11" },
-        { "name": "Campari", "price": "12" },
-        { "name": "Cynar", "price": "14" },
-        { "name": "Fernet Branca & Menta", "price": "14" },
-        { "name": "Jeppson's Malört", "price": "12" },
-        { "name": "BroVo Uncharted Rhapsody", "price": "16" },
-        { "name": "St Agrestis Amaro", "price": "14" },
-        { "name": "Green Chartreuse", "price": "22" },
-        { "name": "Yellow Chartreuse", "price": "22" },
-        { "name": "Sfumato Rabarbaro", "price": "14" },
-        { "name": "Amaro Lucano Zero Proof", "price": "14" },
-        { "name": "The Pathfinder N/A", "price": "14" }
+        {
+          "name": "Amaro Averna",
+          "price": "12"
+        },
+        {
+          "name": "Amaro Montenegro",
+          "price": "14"
+        },
+        {
+          "name": "Amaro Braulio",
+          "price": "14"
+        },
+        {
+          "name": "Aperol",
+          "price": "11"
+        },
+        {
+          "name": "Campari",
+          "price": "12"
+        },
+        {
+          "name": "Cynar",
+          "price": "14"
+        },
+        {
+          "name": "Fernet Branca & Menta",
+          "price": "14"
+        },
+        {
+          "name": "Jeppson's Malört",
+          "price": "12"
+        },
+        {
+          "name": "BroVo Uncharted Rhapsody",
+          "price": "16"
+        },
+        {
+          "name": "St Agrestis Amaro",
+          "price": "14"
+        },
+        {
+          "name": "Green Chartreuse",
+          "price": "22"
+        },
+        {
+          "name": "Yellow Chartreuse",
+          "price": "22"
+        },
+        {
+          "name": "Sfumato Rabarbaro",
+          "price": "14"
+        },
+        {
+          "name": "Amaro Lucano Zero Proof",
+          "price": "14"
+        },
+        {
+          "name": "The Pathfinder N/A",
+          "price": "14"
+        }
       ]
     }
   ],
@@ -78,35 +273,39 @@
   "cocktails": [
     {
       "name": "Butterfly Effect",
-      "description": "Gin, Mint, Cacao, Bitter Bianco, Yuzu"
+      "description": "Broker's gin, mint, cacao, bitter bianco, lemon"
     },
     {
       "name": "Stomping Boots",
-      "description": "Suyo Pisco, Concord Grape Juice, clarified Greek yogurt, tarragon"
+      "description": "Suyo Pisco, Concord grape, clarified Greek yogurt, tarragon, soda"
     },
     {
       "name": "Old McGregor's Garden",
-      "description": "Bourbon, Carrot, Pineapple, Orgeat, Coffee, Cumin"
+      "description": "Four Roses Bourbon, carrot, pineapple, orgeat, coffee"
     },
     {
-      "name": "The Big E",
-      "description": "Privateer White Rum, Local apples, dark caramel, miso"
+      "name": "The Big E (milk punch)",
+      "description": "Privateer white rum, local apples, dark caramel, miso. Contains whey."
     },
     {
-      "name": "Field Notes",
-      "description": "Vodka, tomato, manzanilla, koji"
+      "name": "Wicker Woods",
+      "description": "Tito's vodka, Empirical olive, mushroom, bay leaf"
+    },
+    {
+      "name": "Milkcrate Choir",
+      "description": "Du Peyrat Cognac, Cardamaro, Punt e Mes, Falernum"
     },
     {
       "name": "Velvet Flame",
-      "description": "Cocoa Butter Washed Mezcal, Cinnamon, Dry Curaçao, Cayenne"
+      "description": "Cocoa butter-washed 400 Conejos Mezcal, cinnamon, dry curaçao, cayenne"
     },
     {
       "name": "Orchard",
-      "description": "Apple Brandy, Grenadine, Celery Bitters, Herbsaint"
+      "description": "Laird's Apple Brandy, grenadine, celery bitters, Herbsaint"
     },
     {
       "name": "The Loading Dock",
-      "description": "Rye, Cynar 70, Sassafras, Mole"
+      "description": "Rittenhouse Rye, Cynar 70, cola reduction, mole"
     },
     {
       "name": "Spill the Tea",
@@ -119,8 +318,8 @@
       "nonAlcoholic": true
     },
     {
-      "name": "There & Back Again",
-      "description": "Cucumber verjus, Pathfinder, agave nectar, bubbles",
+      "name": "Treasure Island",
+      "description": "Pathfinder N/A, cranberry, grapefruit peel, yuzu, soda",
       "nonAlcoholic": true
     }
   ],
@@ -138,6 +337,10 @@
     {
       "name": "Tiny Negroni",
       "description": "1.5 oz pour"
+    },
+    {
+      "name": "Jack Jr",
+      "description": "1.5 oz Laird's Apple Brandy, pomegranate, lime"
     }
   ],
   "beer": [
@@ -149,11 +352,11 @@
       "description": "5% pilsner — crisp, lemon, biscuit"
     },
     {
-      "name": "Notch Amber Vienna Lager",
+      "name": "Notch Fest Bier",
       "brewery": "Salem, MA",
       "price": "10",
       "format": "On Tap",
-      "description": "4.5% amber lager — toast, caramel, bread"
+      "description": "5.7% märzen — toasted bread, caramel, nuttiness"
     },
     {
       "name": "Oxbow Farmhouse Ale",
@@ -212,6 +415,20 @@
       "description": "6.5% amber — coriander, orange peel, grain"
     },
     {
+      "name": "Oxbow Town Line Porter",
+      "brewery": "Portland, ME",
+      "price": "10",
+      "format": "Packaged",
+      "description": "5.5% American porter — malt, coffee, spice"
+    },
+    {
+      "name": "Lamplighter Werewolves",
+      "brewery": "Cambridge, MA",
+      "price": "10",
+      "format": "Packaged",
+      "description": "7.4% porter — chocolate, toffee, malt"
+    },
+    {
       "name": "Stormalong Legendary Dry Cider",
       "brewery": "Millis, MA",
       "price": "9",
@@ -226,20 +443,30 @@
       "description": "6.9% dry rosé cider"
     },
     {
-      "name": "N/A Notch Brewing IPA",
+      "name": "N/A Notch Brewing Hazy IPA",
       "brewery": "Salem, MA",
       "price": "8",
       "format": "Spirit Free Brews",
       "description": "0.0% non-alcoholic IPA style",
       "nonAlcoholic": true
+    }
+  ],
+  "footerNote": "For our full list of spirits, please ask your server.",
+  "holidaySpecials": [
+    {
+      "name": "Aged Boozy Eggnog",
+      "description": "Rum, bourbon, brandy, nutmeg, and holiday cheer",
+      "price": "16"
     },
     {
-      "name": "N/A Peak Organic All Good IPA",
-      "brewery": "Ithaca, NY",
-      "price": "9",
-      "format": "Spirit Free Brews",
-      "description": "0.0% non-alcoholic IPA style",
-      "nonAlcoholic": true
+      "name": "Glühwein",
+      "description": "Spiced German mulled wine, served hot",
+      "price": "14"
+    },
+    {
+      "name": "Hot Apple Cider",
+      "description": "Add on: choice of dark rum, bourbon, or other spike for an additional cost",
+      "price": "8"
     }
   ]
 }

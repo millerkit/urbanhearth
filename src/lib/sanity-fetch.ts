@@ -49,6 +49,8 @@ export async function fetchSpiritsMenu() {
       zeroProofPrice,
       smallFormatPrice,
       smallFormat[]{ name, description },
+      holidaySpecials[]{ name, description, price },
+      footerNote,
       spiritsSections[]{ title, items[]{ name, price } },
       beer[]{ name, brewery, price, format, description, nonAlcoholic }
     }

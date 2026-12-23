@@ -76,6 +76,29 @@ const spiritsMenu = await getSpiritsMenu();
         </section>
       </div>
 
+      <!-- ── Holiday Specials ── -->
+      {
+        spiritsMenu.holidaySpecials.length > 0 && (
+          <div class="menu-card menu-main">
+            <p class="menu-eyebrow">Holiday Specials</p>
+
+            <section class="menu-section">
+              <ul class="dish-list">
+                {spiritsMenu.holidaySpecials.map((drink) => (
+                  <li class="dish">
+                    <div class="dish-top">
+                      <span class="dish-name">{drink.name}</span>
+                      <span class="dish-price">{drink.price}</span>
+                    </div>
+                    <p class="dish-desc">{drink.description}</p>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          </div>
+        )
+      }
+
       <!-- ── Zero Proof ── -->
       <div class="menu-card menu-main">
         <p class="menu-eyebrow">Zero Proof</p>
@@ -123,6 +146,7 @@ const spiritsMenu = await getSpiritsMenu();
             ))
           }
         </div>
+        <p class="spirits-note menu-fine-print">{spiritsMenu.footerNote}</p>
       </div>
 
       <p class="curated-by menu-fine-print">
@@ -212,6 +236,10 @@ const spiritsMenu = await getSpiritsMenu();
     letter-spacing: 0.12em;
     color: var(--ink-mid);
     white-space: nowrap;
+  }
+
+  .spirits-note {
+    margin-top: 2rem;
   }
 
   /* ── Spirits grid ── */

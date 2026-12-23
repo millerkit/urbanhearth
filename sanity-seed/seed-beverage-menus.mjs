@@ -83,6 +83,14 @@ const spiritsDoc = {
   curatedBy: strings(sp.curatedBy),
   cocktailPrice: sp.cocktailPrice ?? "",
   cocktails: (sp.cocktails ?? []).map(drink),
+  holidaySpecials: (sp.holidaySpecials ?? []).map((d) =>
+    keyed("holidayDrink", {
+      name: d.name,
+      description: d.description ?? "",
+      price: d.price ?? "",
+    }),
+  ),
+  footerNote: sp.footerNote ?? "",
   zeroProofPrice: sp.zeroProofPrice ?? "",
   smallFormatPrice: sp.smallFormatPrice ?? "",
   smallFormat: (sp.smallFormat ?? []).map(drink),

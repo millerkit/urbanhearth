@@ -26,7 +26,12 @@ export async function getWineMenu() {
 export async function getSpiritsMenu() {
   if (!isSanityConfigured) return spiritsFallback;
   try {
-    return overlay(spiritsFallback, await fetchSpiritsMenu());
+    const data = await fetchSpiritsMenu();
+    const menu = overlay(spiritsFallback, data);
+    // Holiday specials are seasonal: emptying them in Studio unsets the field,
+    // which must hide the section rather than bring back the fallback drinks.
+    if (data) menu.holidaySpecials = data.holidaySpecials ?? [];
+    return menu;
   } catch (e) {
     console.error("[spirits] Sanity fetch failed, using fallback:", e);
     return spiritsFallback;

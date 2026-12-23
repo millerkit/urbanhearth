@@ -85,6 +85,22 @@ const simpleDrink = defineType({
   preview: { select: { title: "name", subtitle: "description" } },
 });
 
+const holidayDrink = defineType({
+  name: "holidayDrink",
+  title: "Holiday Drink",
+  type: "object",
+  fields: [
+    defineField({
+      name: "name",
+      type: "string",
+      validation: (Rule) => Rule.required(),
+    }),
+    defineField({ name: "description", type: "string" }),
+    priced("price", "Price"),
+  ],
+  preview: { select: { title: "name", subtitle: "price" } },
+});
+
 const spiritItem = defineType({
   name: "spiritItem",
   title: "Spirit",
@@ -165,6 +181,13 @@ export const spiritsMenu = defineType({
       of: [{ type: "simpleDrink" }],
       description: "House cocktails and zero-proof drinks (flag the latter).",
     }),
+    defineField({
+      name: "holidaySpecials",
+      title: "Holiday specials",
+      type: "array",
+      of: [{ type: "holidayDrink" }],
+      description: "Seasonal. Remove all of them to hide the section.",
+    }),
     defineField({ name: "zeroProofPrice", type: "string" }),
     defineField({ name: "smallFormatPrice", type: "string" }),
     defineField({
@@ -177,6 +200,11 @@ export const spiritsMenu = defineType({
       title: "Spirits",
       type: "array",
       of: [{ type: "spiritSection" }],
+    }),
+    defineField({
+      name: "footerNote",
+      title: "Spirits footer note",
+      type: "string",
     }),
     defineField({
       name: "beer",
@@ -196,5 +224,6 @@ export const beverageMenuTypes = [
   spiritSection,
   spiritItem,
   simpleDrink,
+  holidayDrink,
   beerItem,
 ];
